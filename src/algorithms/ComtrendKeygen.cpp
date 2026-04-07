@@ -19,13 +19,10 @@
 #include "ComtrendKeygen.h"
 
 ComtrendKeygen::ComtrendKeygen(QString ssid, QString mac) :
-		Keygen(ssid, mac) {
+		Keygen(ssid, mac), hash(QCryptographicHash::Md5) {
     kgname = "Comtrend";
-	this->hash = new QCryptographicHash(QCryptographicHash::Md5);
 }
-ComtrendKeygen::~ComtrendKeygen(){
-	delete hash;
-}
+ComtrendKeygen::~ComtrendKeygen() = default;
 
 const QString ComtrendKeygen::magic       = "bcgbghgg";
 const QString ComtrendKeygen::lowermagic  = "64680C";
@@ -41,34 +38,34 @@ QVector<QString> & ComtrendKeygen::getKeys() {
 
     if (mac.left(6) == mac001a2b) {
         for (int i=0; i<512; i++) {
-            this->hash->reset();
-            this->hash->addData(magic.toLatin1());
-            
-            if (i<256)  {
-                this->hash->addData(lowermagic.toLatin1());
-                XX = QString("%1").arg(i, 2, 16, QChar('0')).toUpper();
-                this->hash->addData(XX.toLatin1());
-            } else {
-                this->hash->addData(highermagic.toLatin1());
-                XX = QString("%1").arg(i-256, 2, 16, QChar('0')).toUpper();
-                this->hash->addData(XX.toLatin1());                
-            }
-            
-            this->hash->addData(ssid4.toLatin1());
-            this->hash->addData(mac.toLatin1());
+            this->hash.reset();
+            this->hash.addData(magic.toLatin1());
 
-            QString result = QString::fromLatin1(this->hash->result().toHex().data());
+            if (i<256)  {
+                this->hash.addData(lowermagic.toLatin1());
+                XX = QString("%1").arg(i, 2, 16, QChar('0')).toUpper();
+                this->hash.addData(XX.toLatin1());
+            } else {
+                this->hash.addData(highermagic.toLatin1());
+                XX = QString("%1").arg(i-256, 2, 16, QChar('0')).toUpper();
+                this->hash.addData(XX.toLatin1());
+            }
+
+            this->hash.addData(ssid4.toLatin1());
+            this->hash.addData(mac.toLatin1());
+
+            QString result = QString::fromLatin1(this->hash.result().toHex().data());
             result.truncate(20);
             this->results.append(result);
         }
         return results;
-    } else { 
-    	this->hash->reset();
-        this->hash->addData(magic.toLatin1());
+    } else {
+    	this->hash.reset();
+        this->hash.addData(magic.toLatin1());
     	QString macMod = mac.left(8) + ssid4.toLatin1();
-        this->hash->addData(macMod.toUpper().toLatin1());
-        this->hash->addData(mac.toLatin1());
-        QString result = QString::fromLatin1(this->hash->result().toHex().data());
+        this->hash.addData(macMod.toUpper().toLatin1());
+        this->hash.addData(mac.toLatin1());
+        QString result = QString::fromLatin1(this->hash.result().toHex().data());
     	result.truncate(20);
     	this->results.append(result);
     	return results;

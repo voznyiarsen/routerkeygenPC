@@ -24,7 +24,7 @@ class EircomKeygen : public Keygen
 {
     private:
         QString dectoString( int mac );
-        QVector<QString> & getKeys();
+        QVector<QString> & getKeys() override;
     public:
         EircomKeygen(QString ssid, QString mac);
 };

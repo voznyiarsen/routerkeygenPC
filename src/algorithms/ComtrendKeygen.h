@@ -27,12 +27,16 @@ private:
     const static QString lowermagic;
     const static QString highermagic;
     const static QString mac001a2b;
-    
-	QVector<QString> & getKeys() ;
-	QCryptographicHash * hash;
+
+	QVector<QString> & getKeys() override;
+	QCryptographicHash hash;
 public:
 	ComtrendKeygen(QString ssid, QString mac);
-	~ComtrendKeygen();
+	~ComtrendKeygen() override;
+
+	// Non-copyable
+	ComtrendKeygen(const ComtrendKeygen&) = delete;
+	ComtrendKeygen& operator=(const ComtrendKeygen&) = delete;
 };
 
 #endif //  COMTRENDKEYGEN_H

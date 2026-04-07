@@ -24,9 +24,9 @@
 class CabovisaoSagemKeygen: public Keygen {
 public:
 	CabovisaoSagemKeygen(QString ssid, QString mac);
-	~CabovisaoSagemKeygen();
+	~CabovisaoSagemKeygen() override;
 private:
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
     const static QString keyBase;
 	QString ssidIdentifier;
 };

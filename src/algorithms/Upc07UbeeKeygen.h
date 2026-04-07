@@ -42,10 +42,10 @@ private:
 	// Read MAC from hex string
 	qint8 readmac(char const * machex, unsigned char * mac);
 
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
 public:
 	Upc07UbeeKeygen(QString ssid, QString mac);
-	int getSupportState() const;
+	int getSupportState() const override;
 };
 
 #endif //  UPC07UBEEKEYGEN_H

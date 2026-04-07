@@ -24,11 +24,15 @@
 class ZyxelKeygen: public Keygen {
 private:
 	const static QString magic;
-	QVector<QString> & getKeys() ;
-	QCryptographicHash * hash;
+	QVector<QString> & getKeys() override;
+	QCryptographicHash hash;
 public:
 	ZyxelKeygen(QString ssid, QString mac);
-	~ZyxelKeygen();
+	~ZyxelKeygen() override;
+
+	// Non-copyable
+	ZyxelKeygen(const ZyxelKeygen&) = delete;
+	ZyxelKeygen& operator=(const ZyxelKeygen&) = delete;
 };
 
 #endif //  ZYXELKEYGEN_H

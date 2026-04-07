@@ -67,7 +67,15 @@ set(ROUTERKEYGEN_UIS
 if(UNIX AND NOT APPLE )
     list( APPEND ROUTERKEYGEN_SRCS wifi/QWifiManagerPrivateUnix.cpp )
     list( APPEND ROUTERKEYGEN_HDRS wifi/QWifiManagerPrivateUnix.h )
-    include_directories(/usr/include/NetworkManager)
+
+    # Use pkg-config for NetworkManager
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(LIBM REQUIRED libnm)
+    # Add include directories globally so AUTOMOC can find them
+    include_directories(${LIBM_INCLUDE_DIRS})
+    link_directories(${LIBM_LIBRARY_DIRS})
+    set(ROUTERKEYGEN_LIBS ${ROUTERKEYGEN_LIBS} ${LIBM_LIBRARIES})
+
     if(Qt5Core_FOUND)
         find_package(Qt5DBus)
         set(ROUTERKEYGEN_LIBS ${ROUTERKEYGEN_LIBS} ${Qt5DBus_LIBRARIES})
@@ -152,7 +160,7 @@ if(APPLE)
 endif(APPLE)
 
 if(NOT MSVC)
-    add_definitions(-W -Wall -D_FORTIFY_SOURCE=2  )
+    add_definitions(-W -Wall -Wextra -Woverloaded-virtual -Wsuggest-override -D_FORTIFY_SOURCE=2  )
 endif(NOT MSVC)
 
 if (APPLE)

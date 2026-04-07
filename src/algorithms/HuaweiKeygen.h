@@ -24,9 +24,9 @@ class HuaweiKeygen : public Keygen
 {
     public:
         HuaweiKeygen(QString ssid, QString mac);
-        int getSupportState() const;
+        int getSupportState() const override;
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
 };
 
 #endif // HUAWEIKEYGEN_H

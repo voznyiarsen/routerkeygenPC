@@ -15,7 +15,7 @@ public:
     InterCableKeygen(QString ssid, QString mac);
 
 private:
-	QVector<QString> & getKeys() ;
+	QVector<QString> & getKeys() override;
 };
 
 #endif /* INTERCABLEKEYGEN_H_ */

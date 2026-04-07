@@ -15,7 +15,7 @@ public:
 	AndaredKeygen(QString ssid, QString mac);
 
 private:
-	QVector<QString> & getKeys() ;
+	QVector<QString> & getKeys() override;
 };
 
 #endif /* ANDAREDKEYGEN_H_ */

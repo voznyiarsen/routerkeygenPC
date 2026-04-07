@@ -25,7 +25,7 @@ class VerizonKeygen : public Keygen
     public:
         VerizonKeygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys() ;
+    	QVector<QString> & getKeys() override;
 };
 
 #endif // VERIZONKEYGEN_H

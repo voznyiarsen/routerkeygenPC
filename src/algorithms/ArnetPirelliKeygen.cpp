@@ -52,9 +52,9 @@ QString ArnetPirelliKeygen::generateKey(QString mac, int length) {
 
     /* Compute the hash */
     SHA256_Init(&sha);
-    SHA256_Update(&sha, (const void *) AliceItalyKeygen::ALICE_SEED, sizeof(AliceItalyKeygen::ALICE_SEED));
-    SHA256_Update(&sha, (const void *) SEED.toLatin1().data(), SEED.size());
-    SHA256_Update(&sha, (const void *) macBytes, sizeof(macBytes));
+    SHA256_Update(&sha, static_cast<const void *>(AliceItalyKeygen::ALICE_SEED), sizeof(AliceItalyKeygen::ALICE_SEED));
+    SHA256_Update(&sha, static_cast<const void *>(SEED.toLatin1().data()), SEED.size());
+    SHA256_Update(&sha, static_cast<const void *>(macBytes), sizeof(macBytes));
     SHA256_Final(hash, &sha);
     QString key = "";
     for (int i = 0; i < length; ++i) {
@@ -83,16 +83,16 @@ QVector<QString> & ArnetPirelliKeygen::getKeys() {
     }
 
     if (getSsidName().startsWith("WiFi-Arnet-")) {
-        for(iter = keys.begin(); iter != keys.end(); iter++) {
+        for(iter = keys.begin(); iter != keys.end(); ++iter) {
             results.append(*iter);
         }
     } else if (getSsidName().startsWith("ADSLPT-AB")) {
-        for(iter = keys.begin(); iter != keys.end(); iter++) {
+        for(iter = keys.begin(); iter != keys.end(); ++iter) {
             results.append(QString(*iter).left(8));
         }
     } else {
         /* No hit on SSID, try all anyway */
-        for(iter = keys.begin(); iter != keys.end(); iter++) {
+        for(iter = keys.begin(); iter != keys.end(); ++iter) {
             results.append(*iter);
             results.append(QString(*iter).left(8));
         }

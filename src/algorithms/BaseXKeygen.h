@@ -35,7 +35,7 @@ public:
     BaseXKeygen(QString ssid, QString mac, int flags, int offset, int base, int nibbles);
 
 private:
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
 	unsigned int flags;
 	int offset;
 	int base;

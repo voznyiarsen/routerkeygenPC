@@ -19,22 +19,19 @@
 #include "ZyxelKeygen.h"
 
 ZyxelKeygen::ZyxelKeygen(QString ssid, QString mac) :
-		Keygen(ssid, mac) {
+		Keygen(ssid, mac), hash(QCryptographicHash::Md5) {
     kgname = "Zyxel";
-	this->hash = new QCryptographicHash(QCryptographicHash::Md5);
 }
-ZyxelKeygen::~ZyxelKeygen() {
-	delete hash;
-}
+ZyxelKeygen::~ZyxelKeygen() = default;
 
 
 QVector<QString> & ZyxelKeygen::getKeys() {
 	if (getMacAddress().size() != 12)
 		throw ERROR;
-	this->hash->reset();
+	this->hash.reset();
 	QString macMod = getMacAddress().left(8) + getSsidName().right(4);
-    this->hash->addData(macMod.toLower().toLatin1());
-    QString result = QString::fromLatin1(this->hash->result().toHex().data());
+    this->hash.addData(macMod.toLower().toLatin1());
+    QString result = QString::fromLatin1(this->hash.result().toHex().data());
 	result.truncate(20);
 	this->results.append(result.toUpper());
 	return results;

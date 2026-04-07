@@ -19,8 +19,7 @@
 #include "Keygen.h"
 
 Keygen::Keygen(QString & ssid, QString & mac) :
-        stopRequested(false), ssidName(ssid) {
-    macAddress = mac.replace(":", "").replace("-", "").toUpper();
+        stopRequested(false), ssidName(ssid), macAddress(mac.replace(":", "").replace("-", "").toUpper()) {
 }
 
 QVector<QString> & Keygen::getResults() {

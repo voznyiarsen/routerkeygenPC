@@ -30,7 +30,7 @@ private:
 	const static quint64 magic0;
 	const static quint64 magic1;
 	const static quint64 magic2;
-	
+
 	const static unsigned int max0;
 	const static unsigned int max1;
 	const static unsigned int max2;
@@ -41,10 +41,10 @@ private:
     quint32 mangle(quint32 *pp);
     quint32 upc_generate_ssid(quint32* data, quint32 magic);
 
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
 public:
 	Upc07Keygen(QString ssid, QString mac);
-	int getSupportState() const;
+	int getSupportState() const override;
 };
 
 #endif //  UPC07KEYGEN_H

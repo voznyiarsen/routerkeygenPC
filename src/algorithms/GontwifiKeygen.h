@@ -26,7 +26,7 @@ class GontwifiKeygen : public Keygen
     public:
         GontwifiKeygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
 };
 
 #endif // GONTWIFIKEYGEN_H

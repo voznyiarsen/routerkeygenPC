@@ -8,7 +8,7 @@ struct AliceMagicInfo
     int magic[2];
     QString serial;
     QString mac;
-    AliceMagicInfo(  QString alice , int magic[2] , QString serial , QString mac );
+    AliceMagicInfo(  QString alice , const int magic[2] , QString serial , QString mac );
 };
 
 #endif // ALICEMAGICINFO_H

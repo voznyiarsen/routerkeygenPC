@@ -25,7 +25,7 @@ class Wlan6Keygen : public Keygen
     public:
         Wlan6Keygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys() ;
+    	QVector<QString> & getKeys() override;
 };
 
 #endif // WLAN6KEYGEN_H

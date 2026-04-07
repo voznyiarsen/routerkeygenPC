@@ -16,6 +16,8 @@
  * You should have received a copy of the GNU General Public License
  * along with Router Keygen.  If not, see <http://www.gnu.org/licenses/>.
  */
+// Include NetworkManager before Qt headers to avoid GLib/signals conflict
+#include <NetworkManager.h>
 #include "QWifiManagerPrivateUnix.h"
 #include "QWifiManager.h"
 

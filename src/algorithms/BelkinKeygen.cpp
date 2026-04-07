@@ -1,20 +1,25 @@
-/*
- * AxtelKeygen.cpp
- *
- *  Created on: 5 de Ago de 2012
- *      Author: ruka
- */
-
 #include "BelkinKeygen.h"
-#include <QRegExp>
+#include <QRegularExpression>
+
+// Helper to count non-overlapping matches (mimics QRegExp::count)
+static int countMatches(const QString &str, const QRegularExpression &re) {
+    int count = 0;
+    QRegularExpressionMatchIterator it = re.globalMatch(str);
+    while (it.hasNext()) {
+        it.next();
+        ++count;
+    }
+    return count;
+}
 
 BelkinKeygen::BelkinKeygen(QString ssid, QString mac) :
-		Keygen(ssid, mac) {
+                Keygen(ssid, mac) {
     kgname = "Belkin";
 }
 
 int BelkinKeygen::getSupportState() const{
-    if ( getSsidName().count(QRegExp("^(B|b)elkin(\\.|_)[0-9a-fA-F]{3,6}$")) == 1 )
+    static const QRegularExpression belkinPattern("^(B|b)elkin(\\.|_)[0-9a-fA-F]{3,6}$");
+    if (countMatches(getSsidName(), belkinPattern) == 1)
         return SUPPORTED;
     return UNLIKELY;
 }
@@ -27,7 +32,8 @@ QString BelkinKeygen::addOneToMac(QString mac) {
     return QString::number(macInt+1, 16);
 }
 
-void BelkinKeygen::generateKey(QString mac, QString charset, int order[8]) {
+
+void BelkinKeygen::generateKey(QString mac, QString charset, const int order[8]) {
     QString key("");
     if ( mac.length() != 8 )
         throw ERROR;
@@ -67,7 +73,7 @@ QVector<QString> & BelkinKeygen::getKeys() {
             mac = addOneToMac(mac);
         }
     }
-	return results;
+        return results;
 }
 
 

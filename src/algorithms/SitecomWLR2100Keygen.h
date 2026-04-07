@@ -25,7 +25,7 @@ class SitecomWLR2100Keygen : public Keygen
     public:
         SitecomWLR2100Keygen(QString ssid, QString mac);
     private:
-        QVector<QString> & getKeys();
+        QVector<QString> & getKeys() override;
         const static QString ALPHABET;
 };
 

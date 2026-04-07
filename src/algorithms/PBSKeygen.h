@@ -15,7 +15,7 @@ public:
 	PBSKeygen(QString ssid, QString mac);
 
 private:
-	QVector<QString> & getKeys() ;
+	QVector<QString> & getKeys() override;
 	const static QString lookup;
     const static unsigned char saltSHA256[/*32*/];
 };

@@ -19,8 +19,13 @@ struct TeleTuMagicInfo;
 class WirelessMatcher {
 public:
     WirelessMatcher();
-    virtual  ~WirelessMatcher();
+    virtual ~WirelessMatcher();
     QVector<Keygen *> * getKeygens(QString ssid, QString mac);
+
+    // Non-copyable
+    WirelessMatcher(const WirelessMatcher&) = delete;
+    WirelessMatcher& operator=(const WirelessMatcher&) = delete;
+
 private:
     QMap<QString ,QVector<AliceMagicInfo *> *> * supportedAlice;
     QMap<QString ,QVector<TeleTuMagicInfo *> *> * supportedTeletu;

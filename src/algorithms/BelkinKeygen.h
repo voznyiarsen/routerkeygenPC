@@ -15,13 +15,13 @@
 class BelkinKeygen: public Keygen {
 public:
     BelkinKeygen(QString ssid, QString mac);
-    int getSupportState() const;
+    int getSupportState() const override;
 
 private:
     const static int ORDERS[NUMBERS_OF_ORDERS][8];
     const static QString CHARSETS[2];
-    QVector<QString> & getKeys() ;
-    void generateKey(QString mac, QString charset, int order[8]);
+    QVector<QString> & getKeys() override;
+    void generateKey(QString mac, QString charset, const int order[8]);
     QString addOneToMac(QString mac);
 
 };

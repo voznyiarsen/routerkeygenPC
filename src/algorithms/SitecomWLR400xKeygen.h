@@ -26,7 +26,7 @@ class SitecomWLR400xKeygen : public Keygen
     public:
         SitecomWLR400xKeygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
         void generateKey(QString mac, const QString charsets[]);
         const static QString CHARSETS_341[];
         const static QString CHARSETS_4000[];

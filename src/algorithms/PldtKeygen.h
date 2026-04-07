@@ -27,7 +27,7 @@ public:
     PldtKeygen(QString ssid, QString mac, unsigned short int var);
 
 private:
-    QVector<QString> & getKeys();
+    QVector<QString> & getKeys() override;
     unsigned short int var;
 };
 

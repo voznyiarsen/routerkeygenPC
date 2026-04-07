@@ -25,7 +25,7 @@ class SitecomKeygen : public Keygen
     public:
         SitecomKeygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
         void generateKey(QString mac);
         const static QString CHARSET;
 };

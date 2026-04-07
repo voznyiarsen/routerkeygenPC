@@ -25,7 +25,7 @@ public:
     TeleTuKeygen(QString ssid, QString mac, TeleTuMagicInfo * magicInfo);
 private:
     TeleTuMagicInfo * magicInfo;
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
 };
 
 #endif // TELETUKEYGEN_H

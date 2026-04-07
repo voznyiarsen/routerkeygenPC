@@ -36,7 +36,7 @@ public:
     BssidKeygen(QString ssid, QString mac, int flags, int offset);
 
 private:
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
 	unsigned int flags;
 	int offset;
 };
