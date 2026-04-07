@@ -8,7 +8,7 @@ public:
     OteHuaweiKeygen(QString ssid, QString mac,  QString magicValues);
     const static int MAGIC_NUMBER;
 private:
-    QVector<QString> & getKeys();
+    QVector<QString> & getKeys() override;
     QString magicValues;
 
 };

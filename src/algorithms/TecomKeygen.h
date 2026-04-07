@@ -24,7 +24,7 @@ class TecomKeygen: public Keygen {
 public:
 	TecomKeygen(QString ssid, QString mac);
 private:
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
 };
 
 #endif // TECOMKEYGEN_H

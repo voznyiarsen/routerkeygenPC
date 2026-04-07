@@ -39,8 +39,8 @@ QVector<QString> & PBSKeygen::getKeys() {
 
     unsigned char hash[32];
     SHA256_Init(&sha);
-    SHA256_Update(&sha, (const void *) saltSHA256, sizeof(saltSHA256));
-    SHA256_Update(&sha, (const void *) mac, sizeof(mac));
+    SHA256_Update(&sha, static_cast<const void *>(saltSHA256), sizeof(saltSHA256));
+    SHA256_Update(&sha, static_cast<const void *>(mac), sizeof(mac));
     SHA256_Final(hash, &sha);
 	QString key = "";
 	for (int i = 0; i < 13; ++i) {

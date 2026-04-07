@@ -45,13 +45,12 @@ QVector<QString> & OnoKeygen::getKeys() {
 	}
 	randNumber = pseed[0] | (pseed[1] << 8) | (pseed[2] << 16)
 			| (pseed[3] << 24);
-	short tmp = 0;
 	QString key = "", aux = "";
 
 	for (int j = 0; j < 5; j++) {
 		randNumber = (randNumber * 0x343fd + 0x269ec3) & 0xffffffff;
-		tmp = (short) ((randNumber >> 16) & 0xff);
-		aux.setNum(tmp, 16);
+		auto tmpVal = static_cast<int>((randNumber >> 16) & 0xff);
+		aux.setNum(tmpVal, 16);
 		key += aux.toUpper();
 	}
 	results.append(key);

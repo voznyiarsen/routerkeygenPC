@@ -1,24 +1,24 @@
 #!/bin/sh
 cmake --version
 
-SRC_FOLDER=`pwd` #assumed to be the current folder, change to compile in another location
-ROOT_FOLDER=`pwd`
+SRC_FOLDER=$(pwd)
+ROOT_FOLDER=$(pwd)
 BUILD_FOLDER=$ROOT_FOLDER/linux
 mkdir -p $BUILD_FOLDER
 cd $BUILD_FOLDER
 
-cmake -DCMAKE_BUILD_TYPE=Release $SRC_FOLDER
-if [ "$?" = "0" ]; then	
-	make
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release $SRC_FOLDER
+if [ $? -eq 0 ]; then
+    make
 else
-	echo "Could not create Makefiles" 1>&2
-	exit 1
+    echo "Could not create Makefiles" 1>&2
+    exit 1
 fi
-if [ "$?" = "0" ]; then 
-	cpack -G DEB
-	cpack -G RPM #in Ubuntu rpmbuild must be installed
-	lintian routerkeygen-Linux-x86_64.deb || true
+
+if [ $? -eq 0 ]; then
+    # Create Arch Linux package using makepkg
+    makepkg --syncdeps --clean --install --noconfirm
 else
-	echo "Error while building" 1>&2
-	exit 1
+    echo "Error while building" 1>&2
+    exit 1
 fi

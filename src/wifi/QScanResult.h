@@ -29,6 +29,11 @@ public:
 
 
     void checkSupport(WirelessMatcher & matcher);
+
+    // Non-copyable
+    QScanResult(const QScanResult&) = delete;
+    QScanResult& operator=(const QScanResult&) = delete;
+
 private:
     static QString getScanResultSecurity(const QScanResult * scanResult);
 

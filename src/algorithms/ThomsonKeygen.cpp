@@ -46,8 +46,8 @@ public:
 	void run() {
 		uint8_t message_digest[20];
 		SHA_CTX sha1;
-		int year = 4;
-		int week = 1;
+		int year;
+		int week;
 		char input[13];
 		char key[11];
 		uint32_t * currentSSID = new uint32_t;
@@ -67,7 +67,7 @@ public:
                         return;
                     }
 					SHA1_Init(&sha1);
-					SHA1_Update(&sha1, (const void *) input, 12);
+					SHA1_Update(&sha1, static_cast<const void *>(input), 12);
 					SHA1_Final(message_digest, &sha1);
 					/*
 					 * We have to this because of little endianess

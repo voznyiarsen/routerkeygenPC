@@ -26,7 +26,7 @@ class AliceItalyKeygen : public Keygen
         const static unsigned char ALICE_SEED[32];
         AliceItalyKeygen(QString ssid, QString mac,  QVector<AliceMagicInfo *> * supported);
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
         QVector<AliceMagicInfo *> * supportedAlice;
         const static QString preInitCharset;
 };

@@ -7,7 +7,7 @@ struct TeleTuMagicInfo{
     int base;
     QString serial;
     int divider;
-    TeleTuMagicInfo( int range[2], QString serial, int base, int divider);
+    TeleTuMagicInfo( const int range[2], QString serial, int base, int divider);
 };
 
 #endif // TELETUMAGICINFO_H

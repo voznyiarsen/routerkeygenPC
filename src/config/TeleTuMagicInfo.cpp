@@ -18,7 +18,7 @@
  */
 #include "TeleTuMagicInfo.h"
 
-TeleTuMagicInfo::TeleTuMagicInfo(  int ra[2], QString s, int b, int d ) :
+TeleTuMagicInfo::TeleTuMagicInfo(  const int ra[2], QString s, int b, int d ) :
         base(b) , serial(s) , divider(d)
 {
     this->range[0] = ra[0];

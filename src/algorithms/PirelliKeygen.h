@@ -24,11 +24,16 @@
 class PirelliKeygen: public Keygen {
 public:
 	PirelliKeygen(QString ssid, QString mac);
-	~PirelliKeygen();
+	~PirelliKeygen() override;
+
+	// Non-copyable
+	PirelliKeygen(const PirelliKeygen&) = delete;
+	PirelliKeygen& operator=(const PirelliKeygen&) = delete;
+
 private:
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
     const static unsigned char saltMD5[];
-	QCryptographicHash * hash;
+	QCryptographicHash hash;
 	QString ssidIdentifier;
 };
 

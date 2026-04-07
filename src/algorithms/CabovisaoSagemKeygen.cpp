@@ -19,9 +19,8 @@
 #include "CabovisaoSagemKeygen.h"
 
 CabovisaoSagemKeygen::CabovisaoSagemKeygen(QString ssid, QString mac) :
-		Keygen(ssid, mac) {
+		Keygen(ssid, mac), ssidIdentifier(ssid.right(4).toLower()) {
     kgname = "CabovisaoSagem";
-    ssidIdentifier = ssid.right(4).toLower();
 }
 
 CabovisaoSagemKeygen::~CabovisaoSagemKeygen() {

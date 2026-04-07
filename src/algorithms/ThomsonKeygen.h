@@ -6,10 +6,10 @@ class ThomsonKeygen: public Keygen {
 
 public:
 	ThomsonKeygen(QString ssid, QString mac);
-    int getSupportState() const;
-	~ThomsonKeygen(){}
+    int getSupportState() const override;
+	~ThomsonKeygen() override {}
 private:
-	QVector<QString> & getKeys();
+	QVector<QString> & getKeys() override;
 
 };
 

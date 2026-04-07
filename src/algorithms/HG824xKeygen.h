@@ -13,7 +13,7 @@ public:
     HG824xKeygen(QString ssid, QString mac);
 
 private:
-	QVector<QString> & getKeys() ;
+	QVector<QString> & getKeys() override;
 };
 
 #endif /* HG824xKeygen_H_ */

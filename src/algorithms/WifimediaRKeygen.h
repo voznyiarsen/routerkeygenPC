@@ -13,7 +13,7 @@ public:
     WifimediaRKeygen(QString ssid, QString mac);
 
 private:
-	QVector<QString> & getKeys() ;
+	QVector<QString> & getKeys() override;
 };
 
 #endif /* WIFIMEDIARKEYGEN_H_ */

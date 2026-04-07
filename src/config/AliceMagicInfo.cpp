@@ -18,7 +18,7 @@
  */
 #include "AliceMagicInfo.h"
 
-AliceMagicInfo::AliceMagicInfo(  QString a , int ma[2] , QString s , QString m ) :
+AliceMagicInfo::AliceMagicInfo(  QString a , const int ma[2] , QString s , QString m ) :
         alice(a) , serial(s) , mac(m)
 {
     this->magic[0] = ma[0];

@@ -65,9 +65,9 @@ QVector<QString> & AliceItalyKeygen::getKeys() {
 
 			/* Compute the hash */
             SHA256_Init(&sha);
-            SHA256_Update(&sha, (const void *) ALICE_SEED, sizeof(ALICE_SEED));
-            SHA256_Update(&sha, (const void *) serialStr.toLatin1().data(), serialStr.size());
-            SHA256_Update(&sha, (const void *) mac, sizeof(mac));
+            SHA256_Update(&sha, static_cast<const void *>(ALICE_SEED), sizeof(ALICE_SEED));
+            SHA256_Update(&sha, static_cast<const void *>(serialStr.toLatin1().data()), serialStr.size());
+            SHA256_Update(&sha, static_cast<const void *>(mac), sizeof(mac));
             SHA256_Final(hash, &sha);
 
 			for (int i = 0; i < 24; ++i) {
@@ -99,9 +99,9 @@ QVector<QString> & AliceItalyKeygen::getKeys() {
 					+ macEth.mid(i + 1, 1).toInt(&status, 16);
 		/* Compute the hash */
         SHA256_Init(&sha);
-        SHA256_Update(&sha, (const void *) ALICE_SEED, sizeof(ALICE_SEED));
-        SHA256_Update(&sha, (const void *) serialStr.toLatin1().data(), serialStr.size());
-        SHA256_Update(&sha, (const void *) mac, sizeof(mac));
+        SHA256_Update(&sha, static_cast<const void *>(ALICE_SEED), sizeof(ALICE_SEED));
+        SHA256_Update(&sha, static_cast<const void *>(serialStr.toLatin1().data()), serialStr.size());
+        SHA256_Update(&sha, static_cast<const void *>(mac), sizeof(mac));
         SHA256_Final(hash, &sha);
 
 		key = "";

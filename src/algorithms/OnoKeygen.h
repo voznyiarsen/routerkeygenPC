@@ -7,7 +7,7 @@ class OnoKeygen : public Keygen
     public:
         OnoKeygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
         QString padto64( QString val );
 };
 

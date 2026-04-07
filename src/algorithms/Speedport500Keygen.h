@@ -8,7 +8,7 @@ class Speedport500Keygen :public Keygen
 public:
     Speedport500Keygen(QString ssid, QString mac, QString minus);
 private:
-    QVector<QString> & getKeys();
+    QVector<QString> & getKeys() override;
     QString minus;
 };
 

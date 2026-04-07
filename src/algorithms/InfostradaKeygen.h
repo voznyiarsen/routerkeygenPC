@@ -25,7 +25,7 @@ class InfostradaKeygen : public Keygen
     public:
         InfostradaKeygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
 };
 
 #endif // INFOSTRADAKEYGEN_H

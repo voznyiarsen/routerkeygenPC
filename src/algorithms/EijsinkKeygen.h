@@ -26,7 +26,7 @@ class EijsinkKeygen : public Keygen
     public:
         EijsinkKeygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys();
+    	QVector<QString> & getKeys() override;
 };
 
 #endif // EIJSINKKEYGEN_H

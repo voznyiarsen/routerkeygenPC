@@ -19,15 +19,12 @@
 #include "PirelliKeygen.h"
 
 PirelliKeygen::PirelliKeygen(QString ssid, QString mac) :
-		Keygen(ssid, mac) {
+		Keygen(ssid, mac), hash(QCryptographicHash::Md5) {
     kgname = "Pirelli";
-	this->hash = new QCryptographicHash(QCryptographicHash::Md5);
 	ssidIdentifier = ssid.right(12);
 }
 
-PirelliKeygen::~PirelliKeygen() {
-	delete hash;
-}
+PirelliKeygen::~PirelliKeygen() = default;
 const unsigned char PirelliKeygen::saltMD5[] = { 0x22, 0x33, 0x11, 0x34, 0x02, 0x81,
 		0xFA, 0x22, 0x11, 0x41, 0x68, 0x11, 0x12, 0x01, 0x05, 0x22, 0x71, 0x42,
 		0x10, 0x66 };
@@ -40,10 +37,10 @@ QVector<QString> & PirelliKeygen::getKeys() {
 				+ ssidIdentifier.mid(i + 1, 1).toInt(&status, 16);
 	if (!status)
 		throw ERROR;
-	hash->reset();
-	hash->addData(macBytes, 6);
-    hash->addData((const char *)saltMD5, 20);
-	QByteArray resultHash = hash->result();
+	hash.reset();
+	hash.addData(macBytes, 6);
+    hash.addData(reinterpret_cast<const char *>(saltMD5), 20);
+	QByteArray resultHash = hash.result();
 	char key[5];
 	/*Grouping in five groups fo five bits*/
 	key[0] = (resultHash.at(0) & 0xF8) >> 3;

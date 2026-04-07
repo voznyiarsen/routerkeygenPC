@@ -13,9 +13,9 @@
 class ArcadyanKeygen: public Keygen {
 public:
     ArcadyanKeygen(QString ssid, QString mac);
-    int getSupportState() const;
+    int getSupportState() const override;
 private:
-	QVector<QString> & getKeys() ;
+	QVector<QString> & getKeys() override;
 };
 
 #endif /* EASYBOX_H_ */

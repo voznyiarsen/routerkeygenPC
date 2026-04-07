@@ -1,41 +1,5 @@
 # RouterKeygen
 
-Router Keygen generate default WPA/WEP keys for the following router:
-
-  * Thomson based routers ( this includes Thomson, SpeedTouch, Orange, Infinitum, BBox, DMax, BigPond, O2Wireless, Otenet, Cyta , TN_private, Blink )
-  * DLink ( only some models )
-  * Pirelli Discus
-  * Eircom
-  * Verizon FiOS ( only some routers supported)
-  * Alice AGPF
-  * FASTWEB Pirelli and Telsey
-  * Huawei (some InfinitumXXXX)
-  * Wlan_XXXX or Jazztel_XXXX
-  * Wlan_XX ( only some are supported)
-  * Ono ( P1XXXXXX0000X )
-  * WlanXXXXXX, YacomXXXXXX and WifiXXXXXX
-  * Sky V1 routers
-  * Clubinternet.box v1 and v2 ( TECOM-AH4XXXX )
-  * InfostradaWifi
-  * CONN-X
-  * Megared
-  * EasyBox, Arcor and Vodafone
-  * PBS (Austria)
-  * MAXCOM
-  * PTV
-  * TeleTu/Tele2
-  * Axtel, Axtel-xtremo
-  * Intercable
-  * OTE
-  * Cabovisao Sagem
-  * Alice in Germany
-  * Speedport 
-
-# Releases
-
-Get them from here:
-https://github.com/routerkeygen/routerkeygenPC/releases
-
 # Building
 
 ## Windows (Cross Compilation from Ubuntu)
@@ -54,7 +18,31 @@ Example: /Users/awesome/Qt/5.3.0/clang_64
 
 ## Linux
 
+### Fedora
+
+Install dependencies:
+
+	sudo dnf install cmake gcc-c++ make qt5-qtbase-devel qt5-qtscript-devel \
+	  openssl-devel NetworkManager-libnm-devel qt5-qttools-devel
+
+#### CLI (command-line only, no GUI dependencies)
+
+	cd cli
+	qmake-qt5
+	make
+
+Your binary will be `cli/routerkeygen-cli`.
+
+#### GUI (full application with WiFi scanning)
+
+	mkdir -p linux && cd linux
+	cmake -DCMAKE_BUILD_TYPE=Release ..
+	make
+
+Your binary will be `linux/bin/routerkeygen`.
+
 #### Ubuntu
+
 	sudo apt-get update
 	sudo apt-get install cmake build-essential qt5-default libssl-dev qtscript5-dev libnm-gtk-dev qttools5-dev qttools5-dev-tools rpm lintian
 	chmod a+x build_linux.sh
@@ -64,7 +52,7 @@ DEB and RPM package are on `linux/`
 
 # Commandline version
 
-You can build commandline version without GUI dependecy libs:
+You can build commandline version without GUI dependency libs:
 
 	cd cli
 	qmake

@@ -13,7 +13,6 @@
 #include <QtDBus/QDBusConnection>
 #include <QtDBus/QDBusInterface>
 #include <QtDBus/QDBusReply>
-#include <NetworkManager.h>
 
 class QWifiManagerPrivateUnix: public QWifiManagerPrivate {
 Q_OBJECT

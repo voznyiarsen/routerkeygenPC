@@ -24,12 +24,12 @@ class ArnetPirelliKeygen : public Keygen
 {
     public:
         ArnetPirelliKeygen(QString ssid, QString mac);
-        int getSupportState() const;
+        int getSupportState() const override;
     protected:
         QString incrementMac(QString mac, int increment);
         QString generateKey(QString mac, int length);
     private:
-        QVector<QString> & getKeys();
+        QVector<QString> & getKeys() override;
         const static QString LOOKUP;
         const static QString SEED;
 };

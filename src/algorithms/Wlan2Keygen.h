@@ -25,7 +25,7 @@ class Wlan2Keygen : public Keygen
     public:
         Wlan2Keygen(QString ssid, QString mac);
     private:
-    	QVector<QString> & getKeys() ;
+    	QVector<QString> & getKeys() override;
 
 };
 
