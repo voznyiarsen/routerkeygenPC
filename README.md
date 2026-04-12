@@ -43,7 +43,9 @@ Your binary will be inside `cli/`.
 
 	mkdir -p linux && cd linux
 	cmake -DCMAKE_BUILD_TYPE=Release ..
-	alias lrelease='lrelease-qt6'
+	command -v lrelease >/dev/null 2>&1 || \
+     { command -v lrelease-qt6 >/dev/null 2>&1 && alias lrelease='lrelease-qt6' || \
+     { command -v lrelease-qt5 >/dev/null 2>&1 && alias lrelease='lrelease-qt5'; }; }
 	make
 
 Your binary will be inside `linux/bin/`.
