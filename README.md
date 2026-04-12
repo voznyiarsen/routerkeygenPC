@@ -25,7 +25,7 @@ Install dependencies:
 	sudo dnf install cmake gcc-c++ make qt5-qtbase-devel qt5-qtscript-devel \
 	  openssl-devel NetworkManager-libnm-devel qt5-qttools-devel
 
-#### CLI (command-line only, no GUI dependencies)
+#### CLI
 
 	cd cli
 	qmake-qt5
@@ -33,12 +33,13 @@ Install dependencies:
 
 Your binary will be `cli/routerkeygen-cli`.
 
-#### GUI (full application with WiFi scanning)
+#### GUI
 
 	mkdir -p linux && cd linux
 	cmake -DCMAKE_BUILD_TYPE=Release ..
 	make
 
+Run `alias lrelease='lrelease-qt6'` before `make` if building on Fedora
 Your binary will be `linux/bin/routerkeygen`.
 
 #### Ubuntu
