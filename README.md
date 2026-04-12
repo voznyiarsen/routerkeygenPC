@@ -1,4 +1,4 @@
-# [RouterKeygen](https://github.com/routerkeygen/routerkeygenPC) https://github.com/routerkeygen/routerkeygenPC
+# [routerkeygenPC](https://github.com/routerkeygen/routerkeygenPC) https://github.com/routerkeygen/routerkeygenPC
 
 # Building
 
@@ -18,48 +18,35 @@ Example: /Users/awesome/Qt/5.3.0/clang_64
 
 ## Linux
 
-### Fedora
-
-Install dependencies:
+### Installing dependencies
+#### Fedora
 
 	sudo dnf install cmake gcc-c++ make qt5-qtbase-devel qt5-qtscript-devel \
 	  openssl-devel NetworkManager-libnm-devel qt5-qttools-devel
 
-#### CLI
-
-	cd cli
-	qmake-qt5
-	make
-
-Your binary will be `cli/routerkeygen-cli`.
-
-#### GUI
-
-	mkdir -p linux && cd linux
-	cmake -DCMAKE_BUILD_TYPE=Release ..
-	make
-
-Run `alias lrelease='lrelease-qt6'` before `make` if building on Fedora
-Your binary will be `linux/bin/routerkeygen`.
-
-#### Ubuntu
+##### Ubuntu
 
 	sudo apt-get update
 	sudo apt-get install cmake build-essential qt5-default libssl-dev qtscript5-dev libnm-gtk-dev qttools5-dev qttools5-dev-tools rpm lintian
 	chmod a+x build_linux.sh
 	bash build_linux.sh
 
-DEB and RPM package are on `linux/`
-
-# Commandline version
-
-You can build commandline version without GUI dependency libs:
+### Compiling the CLI binary
 
 	cd cli
-	qmake
+	qmake-qt5
 	make
 
-Your binary should be `routerkeygen-cli`
+Your binary will be inside `cli/`.
+
+### Compiling the GUI binary
+
+	mkdir -p linux && cd linux
+	cmake -DCMAKE_BUILD_TYPE=Release ..
+	alias lrelease='lrelease-qt6'
+	make
+
+Your binary will be inside `linux/bin/`.
 
 # Algorithm selftest
 
